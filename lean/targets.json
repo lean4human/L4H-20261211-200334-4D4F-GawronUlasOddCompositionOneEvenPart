@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200334-4D4F-GawronUlasOddCompositionOneEvenPart",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an allowed set of parts $A\\subseteq\\mathbb N_{>0}$, let $c_A(i,n)$ be the number of ordered sequences of exactly $i$ parts from $A$ that sum to $n$. Parts may repeat. The empty sequence contributes one composition when $i=n=0$. Define\n\\[\nS_{A,0}(n)=\\sum_{i=0}^{n}(-1)^i c_A(i,n).\n\\]\nFor every set $B$ of positive odd integers, does there exist a positive even integer $b$ such that, with $A=B\\cup\\{b\\}$,\n\\[\n(-1)^nS_{A,0}(n)\\ge 0\\qquad\\text{for every }n\\in\\mathbb N\\,?\n\\]",
+          "title": "Adding one even part to a set of odd parts",
+          "value": "The question asks whether the nonnegativity for odd parts survives the addition of a single suitably chosen even part. The condition concerns every total in the resulting ordered composition count."
+        },
+        "zh": {
+          "statement": "给定允许的部件集 $A\\subseteq\\mathbb N_{>0}$，以 $c_A(i,n)$ 表示由恰好 $i$ 个来自 $A$ 的部件组成、总和为 $n$ 的有序序列数。部件可以重复。$i=n=0$ 时，空序列计为一种有序拆分。定义\n\\[\nS_{A,0}(n)=\\sum_{i=0}^{n}(-1)^i c_A(i,n).\n\\]\n对每个由正奇数组成的集合 $B$，是否都存在一个正偶数 $b$，使得 $A=B\\cup\\{b\\}$ 满足\n\\[\n(-1)^nS_{A,0}(n)\\ge 0\\qquad\\text{对所有 }n\\in\\mathbb N\\,?\n\\]",
+          "title": "向奇数部件集加入一个偶数部件",
+          "value": "这道题询问只含奇数部件时成立的非负性，能否在加入一个适当选取的偶数部件后继续成立。条件涉及有序拆分的每个总和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Filip Gawron",
+          "Maciej Ulas"
+        ],
+        "locator": "Problem Four dot Four on page eleven. Definitions in the Introduction on pages one and two.",
+        "path": "README.md",
+        "prior_credit": "Filip Gawron and Maciej Ulas posed the question in their preprint. Their earlier corollary in the same paper establishes nonnegativity for sets consisting entirely of odd parts.",
+        "revision": "d96e70ac7f3ea2902a7a0e705f4e545665357fb3",
+        "sha256": "35a5666b9cb36e233fb9076efbf1dfb43b30177a202972fa7a66640cf52f53de"
+      },
+      "state": "preparing",
+      "target_digest": "896463ad38a8100e698dc4f20740147d4989a70d129794a1d95c9e382332cdf6"
+    }
+  }
 }
