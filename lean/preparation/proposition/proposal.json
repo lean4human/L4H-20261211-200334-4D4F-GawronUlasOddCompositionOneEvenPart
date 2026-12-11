@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an allowed set of parts $A\\subseteq\\mathbb N_{>0}$, let $c_A(i,n)$ be the number of ordered sequences of exactly $i$ parts from $A$ that sum to $n$. Parts may repeat. The empty sequence contributes one composition when $i=n=0$.",
+      "id": "ordered-composition",
+      "lean_fragment": "let compositionCount (A : Set ℕ) (i n : ℕ) : ℕ :=\n    Nat.card { parts : Fin i → Fin (n + 1) //\n      (∀ j : Fin i, 0 < (parts j).val ∧ (parts j).val ∈ A) ∧\n        Finset.sum Finset.univ (fun j : Fin i => (parts j).val) = n }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_{A,0}(n)=\\sum_{i=0}^{n}(-1)^i c_A(i,n).",
+      "id": "zero-order-weighted-sum",
+      "lean_fragment": "let alternatingSum (A : Set ℕ) (n : ℕ) : ℤ :=\n    Finset.sum (Finset.range (n + 1))\n      (fun i => (-1 : ℤ) ^ i * (compositionCount A i n : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every set $B$ of positive odd integers, does there exist a positive even integer $b$ such that, with $A=B\\cup\\{b\\}$,",
+      "id": "arbitrary-odd-set",
+      "lean_fragment": "∀ B : Set ℕ, (∀ a ∈ B, Odd a) →\n    ∃ b : ℕ, 0 < b ∧ Even b ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a positive even integer $b$ such that, with $A=B\\cup\\{b\\}$,",
+      "id": "one-fixed-positive-even-part",
+      "lean_fragment": "∃ b : ℕ, 0 < b ∧ Even b ∧\n      ∀ n : ℕ, 0 ≤ (-1 : ℤ) ^ n * alternatingSum (B ∪ ({b} : Set ℕ)) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(-1)^nS_{A,0}(n)\\ge 0\\qquad\\text{for every }n\\in\\mathbb N\\,?",
+      "id": "pointwise-signed-nonnegativity",
+      "lean_fragment": "∀ n : ℕ, 0 ≤ (-1 : ℤ) ^ n * alternatingSum (B ∪ ({b} : Set ℕ)) n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\mathbb N=\\{0,1,2,\\ldots\\}$. The set $B$ may be finite or infinite, and may be empty. The same $b$ must work for every $n$.",
+      "id": "natural-domain-and-boundaries",
+      "lean_fragment": "∀ B : Set ℕ, (∀ a ∈ B, Odd a) →\n    ∃ b : ℕ, 0 < b ∧ Even b ∧\n      ∀ n : ℕ, 0 ≤ (-1 : ℤ) ^ n * alternatingSum (B ∪ ({b} : Set ℕ)) n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d96e70ac7f3ea2902a7a0e705f4e545665357fb3",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition formalizes the affirmative alternative of the yes or no question. It counts ordered lists with repetition and expresses the zero order inequality at every natural number total for the same chosen even part.",
+      "credit": "Filip Gawron and Maciej Ulas posed Problem Four dot Four on page eleven of the first preprint and defined the ordered composition counts and weighted sums in its opening pages. Their corollary on odd parts supplies the motivation.",
+      "motivation": "The paper proves that the signed composition sums are nonnegative when the allowed parts are all odd. The authors ask whether one can preserve that property at every total by choosing a single positive even part to add.",
+      "statement": "For an allowed set of parts $A\\subseteq\\mathbb N_{>0}$, let $c_A(i,n)$ be the number of ordered sequences of exactly $i$ parts from $A$ that sum to $n$. Parts may repeat. The empty sequence contributes one composition when $i=n=0$. Define\n\\[\nS_{A,0}(n)=\\sum_{i=0}^{n}(-1)^i c_A(i,n).\n\\]\nFor every set $B$ of positive odd integers, does there exist a positive even integer $b$ such that, with $A=B\\cup\\{b\\}$,\n\\[\n(-1)^nS_{A,0}(n)\\ge 0\\qquad\\text{for every }n\\in\\mathbb N\\,?\n\\]",
+      "title": "Adding one even part to a set of odd parts"
+    },
+    "zh": {
+      "contribution": "登记命题采用原是非问句的肯定方向，计数允许重复部件的有序序列，并要求对每个自然数总和都用同一个选定的偶数部件满足零阶不等式。",
+      "credit": "Filip Gawron 与 Maciej Ulas 在预印本第一版第十一页提出问题四点四。开篇给出有序拆分计数与加权和的定义，同篇关于奇数部件的推论给出提问背景。",
+      "motivation": "论文证明了只允许奇数部件时带符号的有序拆分和非负。作者接着问，能否选取一个正偶数加入部件集，使零阶和在每个总和处继续满足带符号的非负条件。",
+      "statement": "给定允许的部件集 $A\\subseteq\\mathbb N_{>0}$，以 $c_A(i,n)$ 表示由恰好 $i$ 个来自 $A$ 的部件组成、总和为 $n$ 的有序序列数。部件可以重复。$i=n=0$ 时，空序列计为一种有序拆分。定义\n\\[\nS_{A,0}(n)=\\sum_{i=0}^{n}(-1)^i c_A(i,n).\n\\]\n对每个由正奇数组成的集合 $B$，是否都存在一个正偶数 $b$，使得 $A=B\\cup\\{b\\}$ 满足\n\\[\n(-1)^nS_{A,0}(n)\\ge 0\\qquad\\text{对所有 }n\\in\\mathbb N\\,?\n\\]",
+      "title": "向奇数部件集加入一个偶数部件"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200334-4D4F-GawronUlasOddCompositionOneEvenPart",
+  "review_scope": {
+    "boundary_cases": "The zero total has exactly one empty composition and its signed sum is one. At positive totals an empty list does not contribute. The input set itself can be empty or a singleton.",
+    "correspondence": {
+      "conclusion": "After the witness is chosen, the zero order alternating composition sum multiplied by the sign of the total is at least zero at each natural number total.",
+      "correspondence": "The index type represents the exact number of ordered positions, and membership and sum checks restrict their values. The universal input set precedes the existential even part, which precedes the universal natural total.",
+      "definitions": "Functions on a finite set of positions enumerate ordered lists with repetition. The positive parts are bounded by the total, and the integer sum uses one alternating factor for the length and another for the total.",
+      "hypotheses": "The input is an arbitrary set of positive odd integers. The witness is a positive even integer, as the source defines the enlarged set as an allowed set of positive parts.",
+      "reviewer": "site-review-CkTTvFOvnIZsRJbUAJEKJQ1U4qVU5KpT8u6JkuzpwIw",
+      "scope": "This is the affirmative proposition of the numbered question. The adjacent disjoint union problem and the example following the question have their own input conditions.",
+      "source_statement": "Problem Four dot Four on page eleven asks whether every set of positive odd integers admits one added even part with a nonnegative signed zero order sum at every total. Pages one and two define the allowed parts and composition counts."
+    },
+    "dependencies": "The source definitions come from the numbered question and the preprint introduction. The Lean target defines both counts and sums locally using standard Mathlib types and operations.",
+    "domains": "Natural numbers include zero. Part values are positive, counts are natural numbers, and the two parity factors and weighted sum are taken in the integers. No finiteness condition is imposed on the allowed set.",
+    "nonvacuity": "Empty sets, singleton sets of positive odd parts, and infinite odd sets meet the input condition. Each of them is tested against the same requirement of one witness for every total.",
+    "preparer": "site-publication-d96e70ac7f3ea2902a7a0e705f4e545665357fb3",
+    "reviewer": "site-review-CkTTvFOvnIZsRJbUAJEKJQ1U4qVU5KpT8u6JkuzpwIw",
+    "source_sha256": "35a5666b9cb36e233fb9076efbf1dfb43b30177a202972fa7a66640cf52f53de",
+    "target_digest": "896463ad38a8100e698dc4f20740147d4989a70d129794a1d95c9e382332cdf6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Filip Gawron",
+      "Maciej Ulas"
+    ],
+    "locator": "Problem Four dot Four on page eleven. Definitions in the Introduction on pages one and two.",
+    "path": "README.md",
+    "prior_credit": "Filip Gawron and Maciej Ulas posed the question in their preprint. Their earlier corollary in the same paper establishes nonnegativity for sets consisting entirely of odd parts.",
+    "revision": "d96e70ac7f3ea2902a7a0e705f4e545665357fb3",
+    "sha256": "35a5666b9cb36e233fb9076efbf1dfb43b30177a202972fa7a66640cf52f53de"
+  },
+  "source_digest": "35a5666b9cb36e233fb9076efbf1dfb43b30177a202972fa7a66640cf52f53de",
+  "sources": {
+    "README.md": {
+      "sha256": "35a5666b9cb36e233fb9076efbf1dfb43b30177a202972fa7a66640cf52f53de"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let compositionCount (A : Set ℕ) (i n : ℕ) : ℕ :=\n    Nat.card { parts : Fin i → Fin (n + 1) //\n      (∀ j : Fin i, 0 < (parts j).val ∧ (parts j).val ∈ A) ∧\n        Finset.sum Finset.univ (fun j : Fin i => (parts j).val) = n }\n  let alternatingSum (A : Set ℕ) (n : ℕ) : ℤ :=\n    Finset.sum (Finset.range (n + 1))\n      (fun i => (-1 : ℤ) ^ i * (compositionCount A i n : ℤ))\n  ∀ B : Set ℕ, (∀ a ∈ B, Odd a) →\n    ∃ b : ℕ, 0 < b ∧ Even b ∧\n      ∀ n : ℕ, 0 ≤ (-1 : ℤ) ^ n * alternatingSum (B ∪ ({b} : Set ℕ)) n\n",
+    "state": "preparing",
+    "target_digest": "896463ad38a8100e698dc4f20740147d4989a70d129794a1d95c9e382332cdf6"
+  },
+  "target_id": "proposition"
+}

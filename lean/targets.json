@@ -24,6 +24,30 @@
           "value": "这道题询问只含奇数部件时成立的非负性，能否在加入一个适当选取的偶数部件后继续成立。条件涉及有序拆分的每个总和。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero total has exactly one empty composition and its signed sum is one. At positive totals an empty list does not contribute. The input set itself can be empty or a singleton.",
+        "correspondence": {
+          "conclusion": "After the witness is chosen, the zero order alternating composition sum multiplied by the sign of the total is at least zero at each natural number total.",
+          "correspondence": "The index type represents the exact number of ordered positions, and membership and sum checks restrict their values. The universal input set precedes the existential even part, which precedes the universal natural total.",
+          "definitions": "Functions on a finite set of positions enumerate ordered lists with repetition. The positive parts are bounded by the total, and the integer sum uses one alternating factor for the length and another for the total.",
+          "hypotheses": "The input is an arbitrary set of positive odd integers. The witness is a positive even integer, as the source defines the enlarged set as an allowed set of positive parts.",
+          "reviewer": "site-review-CkTTvFOvnIZsRJbUAJEKJQ1U4qVU5KpT8u6JkuzpwIw",
+          "scope": "This is the affirmative proposition of the numbered question. The adjacent disjoint union problem and the example following the question have their own input conditions.",
+          "source_statement": "Problem Four dot Four on page eleven asks whether every set of positive odd integers admits one added even part with a nonnegative signed zero order sum at every total. Pages one and two define the allowed parts and composition counts."
+        },
+        "dependencies": "The source definitions come from the numbered question and the preprint introduction. The Lean target defines both counts and sums locally using standard Mathlib types and operations.",
+        "domains": "Natural numbers include zero. Part values are positive, counts are natural numbers, and the two parity factors and weighted sum are taken in the integers. No finiteness condition is imposed on the allowed set.",
+        "evidence": {
+          "audit_sha256": "e00b2874349f6c5d54cc8c73017f20d77f73b0def71859b98a26eebb013da329",
+          "owner_pull_request": 1,
+          "proposal_sha256": "06a84ddaeb287db5c8eaa5641620017f7eb46508875d3085b28113e8d5afb245"
+        },
+        "nonvacuity": "Empty sets, singleton sets of positive odd parts, and infinite odd sets meet the input condition. Each of them is tested against the same requirement of one witness for every total.",
+        "preparer": "site-publication-d96e70ac7f3ea2902a7a0e705f4e545665357fb3",
+        "reviewer": "site-review-CkTTvFOvnIZsRJbUAJEKJQ1U4qVU5KpT8u6JkuzpwIw",
+        "source_sha256": "35a5666b9cb36e233fb9076efbf1dfb43b30177a202972fa7a66640cf52f53de",
+        "target_digest": "896463ad38a8100e698dc4f20740147d4989a70d129794a1d95c9e382332cdf6"
+      },
       "source": {
         "authors": [
           "Filip Gawron",
@@ -35,7 +59,7 @@
         "revision": "d96e70ac7f3ea2902a7a0e705f4e545665357fb3",
         "sha256": "35a5666b9cb36e233fb9076efbf1dfb43b30177a202972fa7a66640cf52f53de"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "896463ad38a8100e698dc4f20740147d4989a70d129794a1d95c9e382332cdf6"
     }
   }

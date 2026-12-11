@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length and total zero the empty function contributes one. At positive length and zero total the positivity check excludes every function.",
+      "clause": "ordered-composition",
+      "conclusion": "The subtype cardinality gives the number of ordered compositions of the stated length and total in the source.",
+      "definitions": "The subtype counts functions assigning a part value to each ordered position, with independent choices at different positions.",
+      "dependencies": "Mathlib supplies cardinality of a type and finite sums. The target provides the predicate defining the counted subtype.",
+      "hypotheses": "Each value is positive, belongs to the allowed set and contributes to the required total. Every such value is bounded by the total.",
+      "nonvacuity": "For positive totals the bound includes the total itself, so the one part composition is counted whenever the total is an allowed part.",
+      "quantifiers": "For each allowed set, length and total, the positions range over a finite type whose size is exactly the specified length.",
+      "scope_and_credit": "The first two pages of Gawron and Ulas define ordered compositions and the count at each length. Their examples permit repeated parts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range at total zero retains length zero. Its empty composition contributes one with the zeroth power of the sign factor.",
+      "clause": "zero-order-weighted-sum",
+      "conclusion": "The alternatingSum expression returns the source zero order weighted sum with the parity sign attached to each length.",
+      "definitions": "Zeroth order assigns unit weight before the alternating length factor. Natural counts are cast to the integers before summation.",
+      "dependencies": "The summand uses the local composition count and the finite range ending immediately after the total. It uses integer multiplication and powers.",
+      "hypotheses": "Positivity of parts bounds the number of parts by the total. This justifies the last length in the finite sum.",
+      "nonvacuity": "Odd lengths can make negative contributions and even lengths can make positive contributions. The sum is genuinely integer valued.",
+      "quantifiers": "For each fixed allowed set and natural total the sum enumerates all natural lengths from zero through that total.",
+      "scope_and_credit": "The weighted sums are defined on page two. The zeroth differential iterate on page three is the identity, preserving the constant coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The oddness condition includes the empty set and all odd singleton sets. It excludes zero as a member of any admissible set.",
+      "clause": "arbitrary-odd-set",
+      "conclusion": "For each admissible odd set the next obligation is existence of a positive even witness for the enlarged set.",
+      "definitions": "A natural number satisfying Odd is positive and odd, so the memberwise condition expresses a subset of the positive odd integers.",
+      "dependencies": "The target uses natural number oddness and ordinary set membership from Mathlib, with no enumerability hypothesis on the input set.",
+      "hypotheses": "The assumed property is memberwise oddness. The source places no nonemptiness, finite cardinality or size lower bound on the set.",
+      "nonvacuity": "For example the singleton containing one satisfies the input condition and remains in the scope of the witness requirement.",
+      "quantifiers": "The outer universal quantifier ranges over all sets of natural numbers. The implication assumes oddness of each of their members.",
+      "scope_and_credit": "The first sentence of Problem Four dot Four fixes a subset of the positive odds. Its attribution is to both preprint authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit positivity condition excludes zero, and the input set cannot already contain the chosen positive even number.",
+      "clause": "one-fixed-positive-even-part",
+      "conclusion": "The same witness is used in the composition count at every total with exactly one new allowed even part.",
+      "definitions": "The enlarged allowed set is the union of the given odd set and the singleton of the witness, which has even parity.",
+      "dependencies": "The set union and singleton are ordinary Mathlib operations. Their result is passed to the local alternating sum.",
+      "hypotheses": "The witness is a positive even natural number. This makes the enlarged set a valid set of parts under the introduction.",
+      "nonvacuity": "Positive even numbers exist, and choosing one imposes a separate arithmetic condition on the enlarged set at every total.",
+      "quantifiers": "The witness is selected after fixing the odd set and before ranging over natural totals, so its value is fixed across the totals.",
+      "scope_and_credit": "Problem Four dot Four explicitly specifies addition of a single even part. The broader finite extension theorem has its own scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A signed sum equal to zero satisfies the inequality, and total zero is covered by the empty composition convention.",
+      "clause": "pointwise-signed-nonnegativity",
+      "conclusion": "Zero on the left of the weak inequality in Lean expresses exactly the source requirement that the signed product be nonnegative.",
+      "definitions": "The sign determined by the total multiplies the integer zero order sum, which already uses the separate sign determined by length.",
+      "dependencies": "The conclusion depends on the definitions of the local alternating sum and the counted compositions, with the final comparison in the integers.",
+      "hypotheses": "The signed sum is evaluated for the enlarged allowed set obtained from the admissible odd input and its positive even witness.",
+      "nonvacuity": "The inequality is an actual restriction on positive totals, including those admitting compositions made with the new even part.",
+      "quantifiers": "Every natural total is quantified within the scope of one chosen even part, and the chosen part can depend on the odd set.",
+      "scope_and_credit": "The numbered question uses the pointwise inequality, with the all totals usage confirmed in the closing paragraph and the earlier odd parts corollary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At total zero there is one empty composition even for an empty initial set. Positive totals require nonempty lists to contribute.",
+      "clause": "natural-domain-and-boundaries",
+      "conclusion": "At all totals the same signed comparison is tested. The natural domain and allowed input sets agree with the frozen assumptions.",
+      "definitions": "The natural domain includes zero. The finite index range and subtype membership only bound individual compositions for a given total.",
+      "dependencies": "The Lean quantifiers over natural numbers and their full powerset implement these domain and boundary conditions directly.",
+      "hypotheses": "There is no finiteness or nonemptiness requirement on the input set. Its members must be odd, and the added even part must be positive.",
+      "nonvacuity": "Infinite odd sets also have finite composition counts at each fixed total, because length and individual part sizes are bounded.",
+      "quantifiers": "The scope includes every natural total starting at zero, with the same existential witness for all of them and an unrestricted input set.",
+      "scope_and_credit": "The natural number convention is on page one. The frozen assumptions make explicit the scope of the preprint question on page eleven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "06a84ddaeb287db5c8eaa5641620017f7eb46508875d3085b28113e8d5afb245",
+  "repository": "lean4human/L4H-20261211-200334-4D4F-GawronUlasOddCompositionOneEvenPart",
+  "reviewer_operation": "site-review-CkTTvFOvnIZsRJbUAJEKJQ1U4qVU5KpT8u6JkuzpwIw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening pages of the fixed preprint specify positive allowed parts, order sensitive compositions, their count by length and the alternating weighted sum. The zero order specialization retains the empty composition. Problem Four dot Four then fixes an arbitrary odd set, asks for one positive even part under the allowed part convention, and tests the signed zero order inequality at each total. The clauses account for the count, both parity factors, the set extension, the order of the quantifiers and the boundary cases in the frozen manuscript and Lean.",
+  "source_digest": "35a5666b9cb36e233fb9076efbf1dfb43b30177a202972fa7a66640cf52f53de",
+  "target_id": "proposition"
+}
